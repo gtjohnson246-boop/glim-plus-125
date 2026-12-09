@@ -3,48 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Glim Plus 125</title>
+  <title>Glim</title>
   <style>
-    :root{--frame:#e7eae3;--text:#1b1d18;--dim:#646b5e;--border:#d6dbd0;--surface:#fff}
-    *{box-sizing:border-box} html,body{width:100%;height:100%;margin:0;font:14px/1.45 Arial,sans-serif;color:var(--text);background:var(--frame)}
-    #bar{height:46px;display:flex;align-items:center;padding:8px}.brand{width:30px;height:30px;border-radius:50%;background:#c2eab0;color:#1b1d18;display:grid;place-items:center;font-weight:700}
-    #omni{flex:1;margin-left:8px;height:32px;border:1px solid var(--border);border-radius:9px;background:var(--surface);padding:7px 10px;color:var(--dim)}
-    #view{position:absolute;inset:54px 8px 8px;border:1px solid var(--border);border-radius:10px;background:#fbfcf9;display:flex;flex-direction:column;align-items:center;padding-top:70px;overflow:auto}
-    h1{margin:0 0 28px;font:64px/1 Georgia,serif;font-weight:400;letter-spacing:-2px}
-    #search{width:min(640px,92%);height:46px;border:1px solid var(--border);border-radius:12px;background:#fff;display:flex;align-items:center;padding:0 14px;gap:10px}
-    #q{flex:1;border:0;outline:0;font-size:15px}#go{border:0;background:none;font-size:18px;cursor:pointer}
-    #tiles{display:flex;gap:26px;margin:28px 0} .tile{text-align:center;font-size:12px;cursor:pointer}.tile i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#eef1ea;font-style:normal;font-size:20px;margin-bottom:5px}
-    #widgets{display:flex;gap:14px;width:min(620px,92%)}.widget{flex:1;min-height:124px;border:1px solid var(--border);border-radius:12px;background:#fff;padding:14px}.widget small{display:block;color:#646b5e;margin-bottom:10px}.widget strong{font-size:28px}
-    #results{position:absolute;inset:0;background:#fff;display:none}.results-open #view{padding:0;overflow:hidden}.results-open #results{display:block}.results-open h1,.results-open #search,.results-open #tiles,.results-open #widgets{display:none}
-    #results iframe{width:100%;height:100%;border:0}.back{position:absolute;z-index:2;top:10px;left:10px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer}
+    html, body, iframe {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      border: 0;
+    }
+    body { overflow: hidden; }
   </style>
 </head>
 <body>
-  <div id="bar"><div class="brand">G</div><div id="omni">Search the web or type a URL</div></div>
-  <main id="view">
-    <div id="results"><button class="back" type="button">← Home</button><iframe id="resultFrame" title="Search results"></iframe></div>
-    <h1>Glim Plus 125</h1>
-    <form id="search"><input id="q" placeholder="Search the web or type a URL" autocomplete="off"><button id="go" type="submit">⌕</button></form>
-    <div id="tiles">
-      <div class="tile" data-url="https://www.youtube.com"><i>▶</i>YouTube</div><div class="tile" data-url="https://discord.com/app"><i>♟</i>Discord</div><div class="tile" data-url="https://www.twitch.tv"><i>★</i>Twitch</div>
-    </div>
-    <div id="widgets"><div class="widget"><small>CLOCK</small><strong id="clock"></strong></div><div class="widget"><small>WEATHER</small><strong>—</strong></div><div class="widget"><small>NOTES</small><textarea style="width:100%;height:70px;border:0;resize:none;outline:0" placeholder="Quick notes..."></textarea></div></div>
-  </main>
-  <script>
-    const frame=document.getElementById('resultFrame');
-    function openPage(url){frame.src=url;document.body.classList.add('results-open')}
-    document.getElementById('search').addEventListener('submit',function(e){
-      e.preventDefault();
-      let q=document.getElementById('q').value.trim(); if(!q)return;
-      let url;
-      if(/^https?:\/\//i.test(q)) url=q;
-      else if(/^([a-z0-9-]+\.)+[a-z]{2,}(\/.*)?$/i.test(q)) url='https://'+q;
-      else url='https://html.duckduckgo.com/html/?q='+encodeURIComponent(q);
-      openPage(url);
-    });
-    document.querySelectorAll('[data-url]').forEach(tile=>tile.addEventListener('click',()=>openPage(tile.dataset.url)));
-    document.querySelector('.back').addEventListener('click',()=>{document.body.classList.remove('results-open');frame.src='about:blank'});
-    function tick(){document.getElementById('clock').textContent=new Intl.DateTimeFormat([],{hour:'numeric',minute:'2-digit'}).format(new Date())}tick();setInterval(tick,1000);
-  </script>
+  <iframe
+    src="https://s3.amazonaws.com/glimstudy/index.html"
+    title="Glim">
+  </iframe>
 </body>
 </html>
