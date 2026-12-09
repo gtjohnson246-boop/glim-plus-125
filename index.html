@@ -14,20 +14,22 @@
     body {
       position: relative;
       overflow: hidden;
+      background: #fbfcf9;
     }
     #brand-replacement {
       position: absolute;
       z-index: 10;
-      top: clamp(38px, 13.5vh, 150px);
+      top: 13.5vh;
       left: 50%;
       transform: translateX(-50%);
-      min-width: 420px;
-      height: 78px;
+      width: max(420px, 28vw);
+      height: 86px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font: 400 64px/1 Georgia, serif;
-      letter-spacing: -0.01em;
+      overflow: hidden;
+      font: 400 clamp(46px, 5vw, 64px)/1 Georgia, serif;
+      letter-spacing: -0.02em;
       color: #1b1d18;
       background: #fbfcf9;
       pointer-events: none;
@@ -40,6 +42,6 @@
     src="https://s3.amazonaws.com/glimstudy/index.html"
     title="Glim Plus 125">
   </iframe>
-  <div id="brand-replacement">Glim Plus 125</div>
+  <div id="brand-replacement" aria-label="Glim Plus 125">Glim Plus 125</div>
 </body>
 </html>
