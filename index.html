@@ -1,52 +1,39 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8faf6">
+  <meta name="theme-color" content="#fbfcf9">
   <meta name="description" content="Glim Plus 125 start page.">
   <title>Glim Plus 125</title>
+  <link rel="icon" type="image/svg+xml" href="https://s3.amazonaws.com/glimstudy/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem("gl.theme") || "system";
+      if (theme === "system") {
+        const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = localStorage.getItem("gl." + (dark ? "themeDark" : "themeLight")) || (dark ? "dark" : "light");
+      } else {
+        document.documentElement.dataset.theme = theme;
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" crossorigin href="https://s3.amazonaws.com/glimstudy/assets/index-41f2fe2d.css">
+  <script type="module" crossorigin src="https://s3.amazonaws.com/glimstudy/assets/index-OJPLJBYW.js"></script>
   <style>
-    * { box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; margin: 0; }
-    body { overflow: hidden; background: #f8faf6; }
-    iframe { display: block; width: 100%; height: 100%; border: 0; }
-    .brand {
-      position: fixed;
-      z-index: 10;
-      top: 23%;
-      left: 50%;
-      display: grid;
-      width: min(560px, 96vw);
-      height: 96px;
-      margin: 0;
-      transform: translateX(-50%);
-      place-items: center;
-      background: #fdfefa;
-      color: #20211e;
-      font: italic 400 clamp(36px, 5vw, 58px)/1 Georgia, "Times New Roman", serif;
-      letter-spacing: -0.045em;
-      white-space: nowrap;
-      pointer-events: none;
-      transition: opacity 120ms ease;
+    .lockup .wordmark {
+      font-size: 0 !important;
     }
-    .brand.is-hidden { opacity: 0; visibility: hidden; }
+    .lockup .wordmark::after {
+      content: "glim plus 125";
+      font-family: "Glim Wordmark", Georgia, serif;
+      font-size: 64px;
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
   </style>
 </head>
 <body>
-  <iframe id="glim-page" src="https://s3.amazonaws.com/glimstudy/index.html" title="Glim Plus 125"></iframe>
-  <h1 class="brand" id="brand">glim plus 125</h1>
-  <noscript><p><a href="https://s3.amazonaws.com/glimstudy/index.html">Open Glim Plus 125</a></p></noscript>
-  <script>
-    const glimPage = document.getElementById("glim-page");
-    const brand = document.getElementById("brand");
-    const hideBrand = () => brand.classList.add("is-hidden");
-
-    // An iframe's cross-origin search field cannot send focus events to this page.
-    // Hide the overlay as soon as the user clicks into the embedded Glim page.
-    glimPage.addEventListener("pointerdown", hideBrand);
-    glimPage.addEventListener("focus", hideBrand);
-    window.addEventListener("blur", hideBrand);
-  </script>
+  <div id="root"></div>
 </body>
 </html>
