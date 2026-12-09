@@ -480,13 +480,11 @@ button:focus-visible {
   pointer-events: none;
 }
 .wordmark {
-  font-family:
-    "Glim Wordmark",
-    Georgia,
-    serif;
+  font-family: Georgia, serif;
   font-weight: 400;
   letter-spacing: -.01em;
 }
+
 #win {
   height: 100%;
   display: flex;
