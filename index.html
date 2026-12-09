@@ -6,140 +6,115 @@
   <meta name="theme-color" content="#f8faf6">
   <meta name="description" content="Glim Plus 125 — a calm, customizable starting point for your day on the web.">
   <title>Glim Plus 125</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231f2920'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='42' fill='%23e7f0df'%3Eg%3C/text%3E%3C/svg%3E">
   <style>
-    :root { color-scheme:light; --ink:#20251f; --muted:#6d766b; --line:#dfe4da; --surface:#fff; --green:#51754e; --green-pale:#edf3e9; }
+    :root { color-scheme:light; --ink:#20251f; --muted:#6d766b; --line:#dfe4da; --surface:#fff; --green:#51754e; }
     * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; background:#f8faf6; color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    button,input,textarea { font:inherit; } button { color:inherit; }
+    body { margin:0; min-height:100vh; background:#f8faf6; color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    button,input,textarea { font:inherit; }
     .topbar { height:54px; padding:0 clamp(16px,4vw,48px); display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #e8ece4; background:#f8faf6; }
-    .mini-brand { display:flex; align-items:center; gap:9px; color:var(--muted); font-size:13px; font-weight:550; letter-spacing:.01em; }
+    .mini-brand { display:flex; align-items:center; gap:9px; color:var(--muted); font-size:13px; font-weight:550; }
     .brand-mark { width:27px; height:27px; border-radius:9px; background:#202820; color:#e7f0df; display:grid; place-items:center; font:italic 20px Georgia,serif; }
     .top-actions { display:flex; gap:8px; }
     .icon-button { border:0; background:transparent; color:var(--muted); border-radius:9px; width:36px; height:36px; display:grid; place-items:center; cursor:pointer; }
     .icon-button:hover { background:#edf1e9; color:var(--ink); }
-    .icon-button svg { width:18px; height:18px; }
     main { min-height:calc(100vh - 54px); display:flex; align-items:center; justify-content:center; padding:48px 20px 72px; }
     .home { width:min(100%,560px); margin-top:-35px; }
-    .wordmark { text-align:center; font:italic 58px/1 Georgia,"Times New Roman",serif; letter-spacing:-3px; margin:0 0 28px; color:#20251f; }
-    .wordmark span { font:500 17px/1.1 Inter,ui-sans-serif,system-ui,sans-serif; letter-spacing:.08em; color:#6a7567; vertical-align:middle; margin-left:9px; }
-    .search { height:50px; border:1px solid #d9e0d4; background:var(--surface); border-radius:14px; display:flex; align-items:center; gap:12px; padding:0 14px; box-shadow:0 2px 8px #27341a08; transition:border .15s,box-shadow .15s; }
+    .wordmark { text-align:center; font:italic 58px/1 Georgia,"Times New Roman",serif; letter-spacing:-3px; margin:0 0 28px; }
+    .wordmark span { font:500 17px/1.1 Inter,sans-serif; letter-spacing:.08em; color:#6a7567; vertical-align:middle; margin-left:9px; }
+    .search { height:50px; border:1px solid #d9e0d4; background:var(--surface); border-radius:14px; display:flex; align-items:center; gap:12px; padding:0 14px; box-shadow:0 2px 8px #27341a08; }
     .search:focus-within { border-color:#9bb496; box-shadow:0 0 0 3px #8ca98420; }
-    .search-icon { width:20px; height:20px; color:var(--green); flex:none; }
     .search input { flex:1; min-width:0; outline:0; border:0; background:transparent; color:var(--ink); font-size:14px; }
-    .search input::placeholder { color:#778072; opacity:1; }
-    .search .icon-button { width:30px; height:30px; }
+    .search input::placeholder { color:#778072; }
     .shortcuts { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin:23px 0 34px; }
-    .shortcut { position:relative; width:42px; height:42px; display:grid; place-items:center; border-radius:13px; color:#566255; text-decoration:none; transition:transform .15s,background .15s; }
+    .shortcut { position:relative; width:42px; height:42px; display:grid; place-items:center; border-radius:13px; color:#566255; text-decoration:none; }
     .shortcut:hover { background:#edf2e9; transform:translateY(-2px); }
-    .shortcut svg { width:23px; height:23px; }
-    .shortcut-label { position:absolute; top:47px; font-size:10px; white-space:nowrap; color:#758071; opacity:0; transition:opacity .15s; pointer-events:none; }
-    .shortcut:hover .shortcut-label,.shortcut:focus-visible .shortcut-label { opacity:1; }
+    .shortcut-label { position:absolute; top:47px; font-size:10px; white-space:nowrap; color:#758071; opacity:0; }
+    .shortcut:hover .shortcut-label { opacity:1; }
     .add-shortcut { border:0; background:transparent; cursor:pointer; }
-    .add-shortcut svg { width:20px; height:20px; }
     .widgets { display:grid; grid-template-columns:repeat(3,1fr); gap:11px; }
-    .card { min-height:114px; border:1px solid var(--line); background:var(--surface); border-radius:15px; padding:14px 15px; text-align:left; }
-    .card-heading { display:flex; align-items:center; gap:8px; text-transform:uppercase; font-size:10px; letter-spacing:.07em; color:#697365; margin-bottom:9px; }
-    .card-heading svg { width:13px; height:13px; }
-    .time { font-size:28px; font-weight:680; letter-spacing:-1.3px; line-height:1.15; white-space:nowrap; }
-    .date { margin-top:5px; color:#727b70; font-size:11px; }
-    .weather-value { font-size:26px; font-weight:650; line-height:1.15; }
-    .weather-caption { color:#687263; font-size:11px; margin-top:5px; }
+    .card { min-height:114px; border:1px solid var(--line); background:var(--surface); border-radius:15px; padding:14px 15px; }
+    .card-heading { text-transform:uppercase; font-size:10px; letter-spacing:.07em; color:#697365; margin-bottom:9px; }
+    .time { font-size:28px; font-weight:680; letter-spacing:-1.3px; }
+    .date,.weather-caption { margin-top:5px; color:#727b70; font-size:11px; }
+    .weather-value { font-size:26px; font-weight:650; }
     .text-action { margin-top:7px; padding:0; border:0; background:none; cursor:pointer; color:#253023; font-size:11px; font-weight:650; }
-    .text-action:hover { color:var(--green); text-decoration:underline; }
-    .notes { width:100%; min-height:57px; resize:vertical; border:0; outline:0; background:transparent; color:#3e493c; font-size:11px; line-height:1.5; padding:0; }
-    .notes::placeholder { color:#768071; }
+    .notes { width:100%; min-height:57px; resize:vertical; border:0; outline:0; background:transparent; color:#3e493c; font-size:11px; line-height:1.5; }
     .footer { margin-top:22px; text-align:center; color:#98a092; font-size:10px; }
-    .toast { position:fixed; left:50%; bottom:22px; transform:translate(-50%,10px); opacity:0; pointer-events:none; padding:9px 13px; border-radius:10px; background:#273027; color:#fff; font-size:12px; transition:opacity .2s,transform .2s; z-index:20; }
-    .toast.show { opacity:1; transform:translate(-50%,0); }
-
-    /* The in-app browser view shown after a search is submitted. */
     body.browsing { overflow:hidden; }
     body.browsing main { display:none; }
-    .browser { display:none; height:calc(100vh - 54px); min-height:350px; flex-direction:column; background:#fff; }
+    .browser { display:none; height:calc(100vh - 54px); flex-direction:column; background:#fff; }
     body.browsing .browser { display:flex; }
-    .browser-tabs { min-height:43px; display:flex; align-items:flex-end; padding:5px 12px 0; gap:5px; background:#f3f4f1; border-bottom:1px solid #dfe3dd; }
-    .browser-tab { display:flex; align-items:center; gap:9px; width:min(260px,70vw); height:37px; padding:0 12px; border:1px solid #dfe3dd; border-bottom-color:#fff; border-radius:10px 10px 0 0; background:#fff; color:#4d554c; font-size:12px; }
-    .browser-tab .brand-mark { width:20px; height:20px; border-radius:6px; font-size:15px; flex:none; }
+    .browser-tabs { min-height:43px; display:flex; align-items:flex-end; padding:5px 12px 0; background:#f3f4f1; border-bottom:1px solid #dfe3dd; }
+    .browser-tab { display:flex; align-items:center; gap:9px; width:min(260px,70vw); height:37px; padding:0 12px; border:1px solid #dfe3dd; border-bottom-color:#fff; border-radius:10px 10px 0 0; background:#fff; }
     .browser-tab-title { flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
     .browser-toolbar { min-height:52px; display:flex; align-items:center; gap:5px; padding:7px 12px; border-bottom:1px solid #e2e5e0; background:#fafbf9; }
-    .nav-button { flex:none; width:34px; height:34px; border:0; border-radius:9px; background:transparent; color:#586157; display:grid; place-items:center; cursor:pointer; }
-    .nav-button:hover:not(:disabled) { background:#edf1e9; }
+    .nav-button { flex:none; width:34px; height:34px; border:0; border-radius:9px; background:transparent; color:#586157; cursor:pointer; }
     .nav-button:disabled { opacity:.35; cursor:default; }
-    .nav-button svg { width:18px; height:18px; }
-    .address-bar { height:36px; min-width:0; flex:1; display:flex; align-items:center; gap:9px; padding:0 11px; border:1px solid #dce2d8; border-radius:10px; background:#fff; color:#657060; }
-    .address-bar:focus-within { border-color:#9bb496; box-shadow:0 0 0 2px #8ca98420; }
-    .address-bar svg { width:16px; height:16px; flex:none; color:#62815d; }
-    .address-bar input { min-width:0; flex:1; border:0; outline:0; background:transparent; color:#465044; font-size:12px; }
-    .browser-content { flex:1; min-height:0; position:relative; background:#fff; }
+    .address-bar { height:36px; min-width:0; flex:1; display:flex; align-items:center; padding:0 11px; border:1px solid #dce2d8; border-radius:10px; background:#fff; }
+    .address-bar input { min-width:0; flex:1; border:0; outline:0; background:transparent; }
+    .browser-content { flex:1; min-height:0; position:relative; }
     .browser-content iframe { display:block; width:100%; height:100%; border:0; background:#fff; }
-    .browser-empty { position:absolute; inset:0; display:none; place-items:center; padding:20px; text-align:center; background:#fff; color:#657060; font-size:13px; }
-    .browser-empty.visible { display:grid; }
-    .browser-empty a { color:#456d42; font-weight:600; }
-    @media (max-width:480px) {
-      main { padding:32px 16px 54px; } .home { margin-top:-16px; } .wordmark { font-size:50px; } .wordmark span { font-size:14px; }
-      .widgets { grid-template-columns:1fr; gap:9px; } .card { min-height:95px; }
-      .browser-toolbar { gap:2px; padding:6px; } .nav-button { width:31px; } .browser-tabs { padding-left:7px; }
-    }
-    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+    .toast { position:fixed; left:50%; bottom:22px; transform:translate(-50%,10px); opacity:0; padding:9px 13px; border-radius:10px; background:#273027; color:#fff; font-size:12px; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media (max-width:480px) { main { padding:32px 16px 54px; } .widgets { grid-template-columns:1fr; } .wordmark { font-size:50px; } }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="mini-brand"><span class="brand-mark" aria-hidden="true">g</span><span>Glim Plus 125</span></div>
+    <div class="mini-brand"><span class="brand-mark">g</span><span>Glim Plus 125</span></div>
     <div class="top-actions">
-      <button class="icon-button" id="focus-search" aria-label="Focus search" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button>
-      <button class="icon-button" id="reset-page" aria-label="Reset saved notes and location" title="Clear saved notes and location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></button>
+      <button class="icon-button" id="focus-search" aria-label="Focus search" title="Search">⌕</button>
+      <button class="icon-button" id="reset-page" aria-label="Reset saved data" title="Reset">↻</button>
     </div>
   </header>
+
   <main>
     <section class="home" aria-label="Glim Plus start page">
       <h1 class="wordmark">glim<span>PLUS 125</span></h1>
       <form class="search" id="search-form" role="search">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <span aria-hidden="true">⌕</span>
         <input id="search-input" type="text" placeholder="Search the web or type a URL" autocomplete="off" aria-label="Search the web or type a URL">
-        <button class="icon-button" type="button" id="voice-search" aria-label="Voice search" title="Voice search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-3 0h6"/></svg></button>
+        <button class="icon-button" type="button" id="voice-search" aria-label="Voice search">◉</button>
       </form>
       <nav class="shortcuts" id="shortcuts" aria-label="Favorite websites">
-        <a class="shortcut" href="https://www.youtube.com" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="#f04444"/><path d="m10 9 5 3-5 3V9Z" fill="white"/></svg><span class="shortcut-label">YouTube</span></a>
-        <a class="shortcut" href="https://discord.com/app" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" fill="#6475ee"><path d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Z"/><path d="M8 9c2.5-1.6 5.5-1.6 8 0l1 5c-1.7 1.4-3 1.8-5 1.8s-3.3-.4-5-1.8l1-5Z" fill="white"/><circle cx="10" cy="12" r=".8" fill="#6475ee"/><circle cx="14" cy="12" r=".8" fill="#6475ee"/></svg><span class="shortcut-label">Discord</span></a>
-        <a class="shortcut" href="https://www.twitch.tv" aria-label="Twitch" title="Twitch"><svg viewBox="0 0 24 24" fill="#9146ff"><path d="M5 3h17v12l-5 5h-4l-3 3v-3H5V3Z"/><path d="M8 6h11v8l-3 3h-4l-2 2v-2H8V6Z" fill="white"/><path d="M12 8v5m4-5v5" stroke="#9146ff" stroke-width="1.5"/></svg><span class="shortcut-label">Twitch</span></a>
-        <a class="shortcut" href="https://duckduckgo.com" aria-label="DuckDuckGo" title="DuckDuckGo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#de5833"/><path d="M8 8c0-2 8-2 8 0v8c0 2-8 2-8 0V8Z" fill="#fff"/><circle cx="10" cy="11" r=".7" fill="#333"/><circle cx="14" cy="11" r=".7" fill="#333"/></svg><span class="shortcut-label">DuckDuckGo</span></a>
-        <a class="shortcut" href="https://www.reddit.com" aria-label="Reddit" title="Reddit"><svg viewBox="0 0 24 24" fill="#ff5b35"><circle cx="12" cy="12" r="10"/><path fill="white" d="M17.8 12a1.8 1.8 0 0 0-3.1-1.2 8.3 8.3 0 0 0-2.2-.5l.8-3 2.1.5a1.3 1.3 0 1 0 .2-1.1l-2.7-.7a.6.6 0 0 0-.7.4l-1 3.8a8.3 8.3 0 0 0-2.6.6A1.8 1.8 0 1 0 6 13a3.1 3.1 0 0 0-.1.8c0 2.3 2.7 4.2 6.1 4.2s6.1-1.9 6.1-4.2a3.1 3.1 0 0 0-.1-.8 1.8 1.8 0 0 0-.2-1Zm-8 1.6a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm4.8 1.7a4 4 0 0 1-5.2 0 .5.5 0 1 1 .7-.7 3 3 0 0 0 3.8 0 .5.5 0 1 1 .7.7Zm-.4-1.7a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z"/></svg><span class="shortcut-label">Reddit</span></a>
-        <button class="shortcut add-shortcut" id="add-shortcut" aria-label="Add a favorite website" title="Add a favorite website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8m-4-4h8"/></svg></button>
+        <a class="shortcut" href="https://www.youtube.com" aria-label="YouTube" title="YouTube">▶<span class="shortcut-label">YouTube</span></a>
+        <a class="shortcut" href="https://discord.com/app" aria-label="Discord" title="Discord">◉<span class="shortcut-label">Discord</span></a>
+        <a class="shortcut" href="https://www.twitch.tv" aria-label="Twitch" title="Twitch">◆<span class="shortcut-label">Twitch</span></a>
+        <a class="shortcut" href="https://duckduckgo.com" aria-label="DuckDuckGo" title="DuckDuckGo">D<span class="shortcut-label">DuckDuckGo</span></a>
+        <a class="shortcut" href="https://www.reddit.com" aria-label="Reddit" title="Reddit">r<span class="shortcut-label">Reddit</span></a>
+        <button class="shortcut add-shortcut" id="add-shortcut" aria-label="Add a favorite website">＋</button>
       </nav>
       <section class="widgets" aria-label="Quick tools">
-        <article class="card" aria-label="Clock"><div class="card-heading"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>Clock</div><div class="time" id="clock">--:--</div><div class="date" id="date"></div></article>
-        <article class="card" aria-label="Weather"><div class="card-heading"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18a4 4 0 1 1 .6-8A5.5 5.5 0 0 1 18 11a3.5 3.5 0 1 1-.5 7H7Z"/></svg>Weather</div><div class="weather-value" id="weather-value">—</div><div class="weather-caption" id="weather-caption">Add your city for local weather.</div><button class="text-action" id="set-location">Set location</button></article>
-        <article class="card" aria-label="Quick notes"><div class="card-heading"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h8l5 5v13H6z"/><path fill="white" d="M13 4v5h5"/></svg>Notes</div><textarea class="notes" id="notes" placeholder="Jot something down…" aria-label="Quick notes"></textarea></article>
+        <article class="card"><div class="card-heading">Clock</div><div class="time" id="clock">--:--</div><div class="date" id="date"></div></article>
+        <article class="card"><div class="card-heading">Weather</div><div class="weather-value" id="weather-value">—</div><div class="weather-caption" id="weather-caption">Add your city for local weather.</div><button class="text-action" id="set-location">Set location</button></article>
+        <article class="card"><div class="card-heading">Notes</div><textarea class="notes" id="notes" placeholder="Jot something down…" aria-label="Quick notes"></textarea></article>
       </section>
       <div class="footer">A little more calm in your corner of the web.</div>
     </section>
   </main>
 
   <section class="browser" id="browser" aria-label="In-app browser" aria-hidden="true">
-    <div class="browser-tabs"><div class="browser-tab"><span class="brand-mark" aria-hidden="true">g</span><span class="browser-tab-title" id="tab-title">Glim search</span></div></div>
+    <div class="browser-tabs"><div class="browser-tab"><span class="brand-mark">g</span><span class="browser-tab-title" id="tab-title">Glim search</span></div></div>
     <div class="browser-toolbar">
-      <button class="nav-button" id="browser-back" aria-label="Go back" title="Back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg></button>
-      <button class="nav-button" id="browser-forward" aria-label="Go forward" title="Forward" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6"/></svg></button>
-      <button class="nav-button" id="browser-reload" aria-label="Reload page" title="Reload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7v5h-5M4.7 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5m10.3 3a7.5 7.5 0 0 1-12.6 2L4 12"/></svg></button>
-      <form class="address-bar" id="address-form" aria-label="In-app address bar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
-        <input id="address-input" aria-label="Current address" autocomplete="off" spellcheck="false">
-      </form>
-      <button class="nav-button" id="open-external" aria-label="Open current page in a new tab" title="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4h6v6m-11 5L20 4M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg></button>
-      <button class="nav-button" id="new-search" aria-label="New search" title="New search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14m-7-7h14"/></svg></button>
+      <button class="nav-button" id="browser-back" aria-label="Go back" title="Back" disabled>‹</button>
+      <button class="nav-button" id="browser-forward" aria-label="Go forward" title="Forward" disabled>›</button>
+      <button class="nav-button" id="browser-reload" aria-label="Reload">↻</button>
+      <form class="address-bar" id="address-form"><input id="address-input" aria-label="Address" autocomplete="off"></form>
+      <button class="nav-button" id="open-external" aria-label="Open in a new tab" title="Open in a new tab">↗</button>
+      <button class="nav-button" id="new-search" aria-label="New search" title="New search">＋</button>
     </div>
-    <div class="browser-content">
-      <iframe id="web-frame" title="Search results" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
-      <div class="browser-empty" id="frame-fallback">Some sites prevent being shown inside Glim. <a id="fallback-link" href="https://duckduckgo.com" target="_blank" rel="noopener">Open this page in a new tab</a>.</div>
-    </div>
+    <div class="browser-content"><iframe id="web-frame" title="Search results" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe></div>
   </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const $ = (id) => document.getElementById(id);
-    const toast = (message) => { const el = $('toast'); el.textContent = message; el.classList.add('show'); clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove('show'), 2400); };
+    const SEARCH_WORKER = 'https://sparkling-mode-5b1a.gtjohnson246.workers.dev/';
+
+    function toast(message) {
+      const el = $('toast'); el.textContent = message; el.classList.add('show');
+      clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
 
     function updateClock() {
       const now = new Date();
@@ -151,53 +126,59 @@
     function destinationFor(value) {
       const text = value.trim();
       if (!text) return '';
-      if (/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(text)) return text;
-      if (/^[^\s.]+\.[^\s]+/.test(text)) return `https://${text}`;
-      return `https://duckduckgo.com/?q=${encodeURIComponent(text)}`;
+      if (/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(text) || /^[^\s.]+\.[^\s]+/.test(text)) {
+        return /^[a-zA-Z][a-zA-Z\d+.-]*:\/\//.test(text) ? text : `https://${text}`;
+      }
+      return `${SEARCH_WORKER}?q=${encodeURIComponent(text)}`;
     }
+
     const frame = $('web-frame');
     let historyList = [];
     let historyIndex = -1;
-    let fallbackTimer;
+
     function updateBrowserControls() {
       $('browser-back').disabled = historyIndex <= 0;
       $('browser-forward').disabled = historyIndex >= historyList.length - 1;
     }
+
     function navigateInApp(url, title = '') {
       try { url = new URL(url).href; } catch { toast('That address is not valid.'); return; }
       historyList = historyList.slice(0, historyIndex + 1);
       historyList.push(url);
       historyIndex = historyList.length - 1;
       $('address-input').value = url;
-      $('tab-title').textContent = title || (new URL(url).hostname || 'Glim search');
-      $('fallback-link').href = url;
-      $('frame-fallback').classList.remove('visible');
-      clearTimeout(fallbackTimer);
+      $('tab-title').textContent = title || new URL(url).hostname;
       document.body.classList.add('browsing');
       $('browser').setAttribute('aria-hidden', 'false');
-      updateBrowserControls();
       frame.src = url;
-      // Some destinations disallow framing; keep a clear escape hatch available.
-      fallbackTimer = setTimeout(() => $('frame-fallback').classList.add('visible'), 9000);
+      updateBrowserControls();
     }
+
     $('search-form').addEventListener('submit', (event) => {
       event.preventDefault();
       const value = $('search-input').value.trim();
       if (!value) return;
-      navigateInApp(destinationFor(value), value.length < 36 ? value : `${value.slice(0, 33)}…`);
+      navigateInApp(destinationFor(value), value.length < 36 ? value : `${value.slice(0,33)}…`);
     });
-    $('focus-search').addEventListener('click', () => {
-      if (document.body.classList.contains('browsing')) { document.body.classList.remove('browsing'); $('browser').setAttribute('aria-hidden', 'true'); $('search-input').focus(); }
-      else $('search-input').focus();
-    });
-    $('new-search').addEventListener('click', () => {
-      document.body.classList.remove('browsing'); $('browser').setAttribute('aria-hidden', 'true'); $('search-input').value = ''; $('search-input').focus();
-    });
+
     $('address-form').addEventListener('submit', (event) => {
       event.preventDefault();
       const url = destinationFor($('address-input').value);
       if (url) navigateInApp(url, $('address-input').value.trim());
     });
+
+    $('focus-search').addEventListener('click', () => {
+      if (document.body.classList.contains('browsing')) {
+        document.body.classList.remove('browsing'); $('browser').setAttribute('aria-hidden', 'true');
+      }
+      $('search-input').focus();
+    });
+
+    $('new-search').addEventListener('click', () => {
+      document.body.classList.remove('browsing'); $('browser').setAttribute('aria-hidden', 'true');
+      $('search-input').value = ''; $('search-input').focus();
+    });
+
     $('browser-back').addEventListener('click', () => {
       if (historyIndex > 0) { historyIndex--; navigateHistory(); }
     });
@@ -206,25 +187,23 @@
     });
     function navigateHistory() {
       const url = historyList[historyIndex];
-      $('address-input').value = url; $('fallback-link').href = url; $('frame-fallback').classList.remove('visible');
-      $('tab-title').textContent = new URL(url).hostname || 'Glim search';
-      clearTimeout(fallbackTimer); fallbackTimer = setTimeout(() => $('frame-fallback').classList.add('visible'), 9000);
-      frame.src = url; updateBrowserControls();
+      $('address-input').value = url;
+      $('tab-title').textContent = new URL(url).hostname;
+      frame.src = url;
+      updateBrowserControls();
     }
-    $('browser-reload').addEventListener('click', () => {
-      $('frame-fallback').classList.remove('visible');
-      try { frame.contentWindow.location.reload(); } catch { frame.src = historyList[historyIndex] || frame.src; }
-      clearTimeout(fallbackTimer); fallbackTimer = setTimeout(() => $('frame-fallback').classList.add('visible'), 9000);
-    });
+    $('browser-reload').addEventListener('click', () => frame.src = historyList[historyIndex] || frame.src);
     $('open-external').addEventListener('click', () => {
-      const url = historyList[historyIndex]; if (url) window.open(url, '_blank', 'noopener,noreferrer');
+      const url = historyList[historyIndex];
+      if (url) window.open(url, '_blank', 'noopener,noreferrer');
     });
+
     $('voice-search').addEventListener('click', () => {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) { toast('Voice search is not supported in this browser.'); return; }
       const recognition = new SpeechRecognition();
       recognition.lang = navigator.language || 'en-US';
-      recognition.onresult = (event) => { $('search-input').value = event.results[0][0].transcript; $('search-input').focus(); };
+      recognition.onresult = (event) => { $('search-input').value = event.results[0][0].transcript; };
       recognition.onerror = () => toast('Could not hear that. Try typing instead.');
       recognition.start();
     });
@@ -232,11 +211,12 @@
     const notes = $('notes');
     notes.value = localStorage.getItem('glim-plus-notes') || '';
     notes.addEventListener('input', () => localStorage.setItem('glim-plus-notes', notes.value));
+
     $('add-shortcut').addEventListener('click', () => {
       const name = prompt('What should this shortcut be called?');
-      if (!name || !name.trim()) return;
-      let address = prompt('Enter the website address (for example, https://example.com):');
-      if (!address || !address.trim()) return;
+      if (!name?.trim()) return;
+      let address = prompt('Enter the website address:');
+      if (!address?.trim()) return;
       address = address.trim();
       if (!/^https?:\/\//i.test(address)) address = `https://${address}`;
       try { new URL(address); } catch { toast('That address does not look valid.'); return; }
@@ -245,48 +225,47 @@
       localStorage.setItem('glim-plus-shortcuts', JSON.stringify(list));
       renderCustomShortcuts(); toast('Shortcut added.');
     });
+
     function renderCustomShortcuts() {
       document.querySelectorAll('.custom-shortcut').forEach((item) => item.remove());
       let list = [];
-      try { list = JSON.parse(localStorage.getItem('glim-plus-shortcuts') || '[]'); } catch { list = []; }
+      try { list = JSON.parse(localStorage.getItem('glim-plus-shortcuts') || '[]'); } catch {}
       list.forEach(({ name, url }) => {
-        const link = document.createElement('a'); link.className = 'shortcut custom-shortcut'; link.href = url; link.title = name; link.setAttribute('aria-label', name);
-        const icon = document.createElement('span'); icon.textContent = (name || '?').trim().slice(0, 1).toUpperCase(); icon.style.cssText = 'font-weight:700;font-size:17px;color:#52724d';
+        const link = document.createElement('a');
+        link.className = 'shortcut custom-shortcut'; link.href = url; link.title = name; link.textContent = name[0]?.toUpperCase() || '?';
         const label = document.createElement('span'); label.className = 'shortcut-label'; label.textContent = name;
-        link.append(icon, label); $('shortcuts').insertBefore(link, $('add-shortcut'));
+        link.append(label); $('shortcuts').insertBefore(link, $('add-shortcut'));
       });
     }
     renderCustomShortcuts();
 
-    const weatherCodes = { 0:'Clear sky',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Foggy',48:'Foggy',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Light snow',73:'Snow',75:'Heavy snow',80:'Rain showers',81:'Rain showers',82:'Heavy showers',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm' };
+    const weatherCodes = {0:'Clear sky',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Foggy',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Light snow',73:'Snow',75:'Heavy snow',80:'Rain showers',81:'Rain showers',82:'Heavy showers',95:'Thunderstorm',99:'Thunderstorm'};
     async function loadWeather(city) {
       $('weather-caption').textContent = 'Finding your forecast…';
       try {
         const geoResponse = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`);
-        if (!geoResponse.ok) throw new Error('lookup');
         const geo = await geoResponse.json();
         if (!geo.results?.length) throw new Error('city');
         const place = geo.results[0];
         const forecastResponse = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,weather_code&temperature_unit=fahrenheit`);
-        if (!forecastResponse.ok) throw new Error('forecast');
         const forecast = await forecastResponse.json();
         $('weather-value').textContent = `${Math.round(forecast.current.temperature_2m)}°F`;
         $('weather-caption').textContent = `${weatherCodes[forecast.current.weather_code] || 'Current conditions'} · ${place.name}`;
         localStorage.setItem('glim-plus-city', city); $('set-location').textContent = 'Change location';
-      } catch {
-        $('weather-value').textContent = '—'; $('weather-caption').textContent = 'Could not load weather. Check the city and try again.';
-      }
+      } catch { $('weather-value').textContent = '—'; $('weather-caption').textContent = 'Could not load weather.'; }
     }
     $('set-location').addEventListener('click', () => {
       const city = prompt('Enter your city for local weather:');
-      if (city && city.trim()) loadWeather(city.trim());
+      if (city?.trim()) loadWeather(city.trim());
     });
     const savedCity = localStorage.getItem('glim-plus-city');
     if (savedCity) { $('set-location').textContent = 'Change location'; loadWeather(savedCity); }
+
     $('reset-page').addEventListener('click', () => {
       if (!confirm('Clear your saved notes, weather location, and custom shortcuts?')) return;
       ['glim-plus-notes','glim-plus-city','glim-plus-shortcuts'].forEach((key) => localStorage.removeItem(key));
-      notes.value = ''; $('weather-value').textContent = '—'; $('weather-caption').textContent = 'Add your city for local weather.'; $('set-location').textContent = 'Set location'; renderCustomShortcuts(); toast('Saved data cleared.');
+      notes.value = ''; $('weather-value').textContent = '—'; $('weather-caption').textContent = 'Add your city for local weather.';
+      $('set-location').textContent = 'Set location'; renderCustomShortcuts(); toast('Saved data cleared.');
     });
   </script>
 </body>
