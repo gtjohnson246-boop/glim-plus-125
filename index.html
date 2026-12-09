@@ -3,84 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8f5">
-  <meta name="description" content="Glim Plus 125 home screen">
+  <meta name="theme-color" content="#f8faf6">
+  <meta name="description" content="Glim Plus 125 start page.">
   <title>Glim Plus 125</title>
   <style>
-    :root { color-scheme: light; }
     * { box-sizing: border-box; }
     html, body { width: 100%; height: 100%; margin: 0; }
-    body {
-      overflow: hidden;
-      background: #f7f8f5;
+    body { overflow: hidden; background: #f8faf6; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .brand {
+      position: fixed;
+      z-index: 10;
+      left: 24px;
+      bottom: 20px;
+      margin: 0;
       color: #20251f;
-      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    main {
-      min-height: 100%;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-    }
-    .home { width: min(680px, 92vw); text-align: center; }
-    h1 {
-      margin: 0 0 32px;
-      font-size: clamp(38px, 7vw, 64px);
-      line-height: 1;
-      font-weight: 500;
-      letter-spacing: -0.05em;
-    }
-    .search {
-      display: flex;
-      width: 100%;
-      height: 58px;
-      border: 1px solid #dfe4dc;
-      border-radius: 29px;
-      background: white;
-      box-shadow: 0 8px 28px rgba(38, 48, 35, 0.08);
-    }
-    input {
-      min-width: 0;
-      flex: 1;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      padding: 0 8px 0 24px;
-      color: inherit;
-      font: inherit;
-      font-size: 17px;
-    }
-    button {
-      width: 58px;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-      color: #6d7568;
-      font-size: 20px;
+      font: 600 14px/1 system-ui, sans-serif;
+      letter-spacing: -0.01em;
+      pointer-events: none;
+      opacity: 0.7;
     }
   </style>
 </head>
 <body>
-  <main>
-    <section class="home" aria-label="Glim Plus 125 home">
-      <h1>Glim Plus 125</h1>
-      <form class="search" id="search" role="search">
-        <input id="query" type="search" aria-label="Search" placeholder="Search the web" autocomplete="off">
-        <button type="submit" aria-label="Search">→</button>
-      </form>
-    </section>
-  </main>
-  <script>
-    document.getElementById("search").addEventListener("submit", function (event) {
-      event.preventDefault();
-      const query = document.getElementById("query").value.trim();
-      if (!query) return;
-      const looksLikeUrl = /^(https?:\/\/)?[^\s]+\.[^\s]+$/i.test(query);
-      const target = looksLikeUrl
-        ? (/^https?:\/\//i.test(query) ? query : "https://" + query)
-        : "https://www.google.com/search?q=" + encodeURIComponent(query);
-      window.location.href = target;
-    });
-  </script>
+  <iframe src="https://s3.amazonaws.com/glimstudy/index.html" title="Glim Plus 125"></iframe>
+  <h1 class="brand">Glim Plus 125</h1>
+  <noscript><p><a href="https://s3.amazonaws.com/glimstudy/index.html">Open Glim Plus 125</a></p></noscript>
 </body>
 </html>
