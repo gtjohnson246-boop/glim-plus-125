@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Glim plus 125</title>
+  <title>Glim Plus 125</title>
   <style>
     html, body, iframe {
       width: 100%;
@@ -11,13 +11,35 @@
       margin: 0;
       border: 0;
     }
-    body { overflow: hidden; }
+    body {
+      position: relative;
+      overflow: hidden;
+    }
+    #brand-replacement {
+      position: absolute;
+      z-index: 10;
+      top: clamp(38px, 13.5vh, 150px);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 420px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 400 64px/1 Georgia, serif;
+      letter-spacing: -0.01em;
+      color: #1b1d18;
+      background: #fbfcf9;
+      pointer-events: none;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
   <iframe
     src="https://s3.amazonaws.com/glimstudy/index.html"
-    title="Glim plus 125">
+    title="Glim Plus 125">
   </iframe>
+  <div id="brand-replacement">Glim Plus 125</div>
 </body>
 </html>
