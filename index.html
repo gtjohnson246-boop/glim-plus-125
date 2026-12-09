@@ -14,11 +14,11 @@
     .brand {
       position: fixed;
       z-index: 10;
-      top: 16%;
+      top: 23%;
       left: 50%;
       display: grid;
-      width: min(420px, 90vw);
-      height: 88px;
+      width: min(560px, 96vw);
+      height: 96px;
       margin: 0;
       transform: translateX(-50%);
       place-items: center;
@@ -28,12 +28,20 @@
       letter-spacing: -0.045em;
       white-space: nowrap;
       pointer-events: none;
+      transition: opacity 120ms ease;
     }
+    .brand.is-hidden { opacity: 0; visibility: hidden; }
   </style>
 </head>
 <body>
-  <iframe src="https://s3.amazonaws.com/glimstudy/index.html" title="Glim Plus 125"></iframe>
-  <h1 class="brand">glim plus 125</h1>
+  <iframe id="glim-page" src="https://s3.amazonaws.com/glimstudy/index.html" title="Glim Plus 125"></iframe>
+  <h1 class="brand" id="brand">glim plus 125</h1>
   <noscript><p><a href="https://s3.amazonaws.com/glimstudy/index.html">Open Glim Plus 125</a></p></noscript>
+  <script>
+    const glimPage = document.getElementById("glim-page");
+    const brand = document.getElementById("brand");
+    // Once the user focuses the embedded Glim page, they have left the home screen.
+    glimPage.addEventListener("focus", () => brand.classList.add("is-hidden"));
+  </script>
 </body>
 </html>
