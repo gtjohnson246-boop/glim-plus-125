@@ -40,8 +40,13 @@
   <script>
     const glimPage = document.getElementById("glim-page");
     const brand = document.getElementById("brand");
-    // Once the user focuses the embedded Glim page, they have left the home screen.
-    glimPage.addEventListener("focus", () => brand.classList.add("is-hidden"));
+    const hideBrand = () => brand.classList.add("is-hidden");
+
+    // An iframe's cross-origin search field cannot send focus events to this page.
+    // Hide the overlay as soon as the user clicks into the embedded Glim page.
+    glimPage.addEventListener("pointerdown", hideBrand);
+    glimPage.addEventListener("focus", hideBrand);
+    window.addEventListener("blur", hideBrand);
   </script>
 </body>
 </html>
