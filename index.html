@@ -12,22 +12,29 @@
       border: 0;
     }
     body { overflow: hidden; }
-    #brand {
+    #brand-cover {
       position: fixed;
-      top: 96px;
-      left: 50%;
       z-index: 1000;
+      top: 255px;
+      left: 50%;
+      width: 420px;
+      height: 82px;
       transform: translateX(-50%);
+      background: #fbfcf9;
+    }
+    #brand {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      text-align: center;
       color: #1b1d18;
-      font: 32px/1 Georgia, serif;
+      font: 64px/82px Georgia, serif;
       letter-spacing: -0.02em;
-      pointer-events: none;
-      text-shadow: 0 1px 8px rgba(255,255,255,.9);
     }
   </style>
 </head>
 <body>
-  <div id="brand">Glim Plus 125</div>
+  <div id="brand-cover"><div id="brand">Glim Plus 125</div></div>
   <iframe
     src="https://s3.amazonaws.com/glimstudy/index.html"
     title="Glim Plus 125"
